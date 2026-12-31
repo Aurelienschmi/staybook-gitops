@@ -9,4 +9,4 @@ resources:
 images:
 - name: staybook-front
   newName: ghcr.io/aurelienschmi/staybook-front
-  newTag: sha-51dece7
+  newTag: sha-da615a1
