@@ -31,9 +31,13 @@ spec:
     spec:
       containers:
         - name: front
-          image: staybook-front:v2
+          image: staybook-front:v1
           ports:
             - containerPort: 80
+          lifecycle:             # garder l'ancien pod 5 s, le temps que les règles réseau soient à jour
+            preStop:
+              exec:
+                command: ["sleep", "5"]
           readinessProbe:
             httpGet:
               path: /

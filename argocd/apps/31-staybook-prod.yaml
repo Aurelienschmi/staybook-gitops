@@ -1,18 +1,20 @@
-# Application Argo CD "staybook" : le site, l'API et les bases.
+# StayBook prod : overlays/prod, namespace staybook-prod. Mis à jour par une promotion manuelle (pull request).
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: staybook
+  name: staybook-prod
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io   # supprimer l'Application supprime aussi ses ressources
 spec:
-  project: default
+  project: staybook-prod
   source:
     repoURL: https://github.com/Aurelienschmi/staybook-gitops.git   # À COMPLÉTER
     targetRevision: HEAD
-    path: apps/staybook
+    path: overlays/prod
   destination:
     server: https://kubernetes.default.svc
-    namespace: staybook
+    namespace: staybook-prod
   syncPolicy:
     automated:
       prune: true
